@@ -19,3 +19,6 @@ vendor/
 bonsai/
 dist/
 report.json
+
+# Claude Code
+.claude/
