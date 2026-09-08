@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/sensu-community/sensu-plugin-sdk/sensu"
+	"github.com/sensu/sensu-plugin-sdk/sensu"
 	"github.com/sensu/cert-checks/internal/cert"
 	"github.com/sensu/sensu-go/types"
 )
@@ -27,8 +27,8 @@ var (
 		},
 	}
 
-	options = []*sensu.PluginConfigOption{
-		{
+	options = []sensu.ConfigOption{
+		&sensu.PluginConfigOption[string]{
 			Path:      "cert",
 			Env:       "CHECK_CERT",
 			Argument:  "cert",
@@ -36,7 +36,7 @@ var (
 			Usage:     "URL to certificate. Supports https, tcp, and file schemes",
 			Value:     &plugin.Cert,
 		},
-		{
+		&sensu.PluginConfigOption[string]{
 			Path:      "servername",
 			Env:       "CHECK_SERVER_NAME",
 			Argument:  "servername",
