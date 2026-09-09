@@ -18,3 +18,7 @@ vendor/
 # deploy
 bonsai/
 dist/
+report.json
+
+# Claude Code
+.claude/

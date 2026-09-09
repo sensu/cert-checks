@@ -197,7 +197,7 @@ func TestCollectMetricsFromTLS(t *testing.T) {
 		t.Fatalf("could not start test server: %v", err)
 	}
 	go func() { _ = srv.ServeTLS(ln, "", "") }()
-	defer srv.Close()
+	defer func() { _ = srv.Close() }()
 
 	nonTLSSrv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {}))
 	defer nonTLSSrv.Close()
